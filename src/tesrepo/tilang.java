@@ -1,36 +1,46 @@
 package tesrepo;
 
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.Month;
+
 public class tilang {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        stnk menu = new stnk();
+        satlantas app = new satlantas();
+        
+        //tanggal saat ini
+        LocalDate today=LocalDate.now();
 
         stnk[] dataStnk = new stnk[67];
-        dataStnk[0] = new stnk("N1234AL", "Beat");
-        dataStnk[1] = new stnk("N5678AD", "Vario");
-        dataStnk[2] = new stnk("N0987AU", "Fazzio");
-        dataStnk[3] = new stnk("N3333PR", "KLX");
+        
+        // [plat nomor, Tipe(jenis), masa berlaku hingga
+        dataStnk[0] = new stnk("N1234AL", "Beat",LocalDate.of(2025, Month.DECEMBER, 25));
+        dataStnk[1] = new stnk("N5678AD", "Vario",LocalDate.of(2026, Month.DECEMBER, 25));
+        dataStnk[2] = new stnk("N0987AU", "Fazzio",LocalDate.of(2026, Month.DECEMBER, 25));
+        dataStnk[3] = new stnk("N3333PR", "KLX",LocalDate.of(2026, Month.DECEMBER, 25));
         int jumlah = 4;
-
+        
+     //motor datang
         String pilihanUser = "";
         do {
-            pilihanUser = menu.tampilkanMenu(in);
+            pilihanUser = app.tampilkanMenu(in);
             switch (pilihanUser) {
                 case "1":
                     // cek stnk
-                    menu.cekStnk(in, dataStnk, jumlah);
+                    app.cekStnk(in, dataStnk, jumlah);
                     break;
                 case "2":
                     // edit stnk
-                    jumlah = menu.editStnk(in, dataStnk, jumlah);
+                    jumlah = app.editStnk(in, dataStnk, jumlah);
                     break;
                 case "3":
                     // lihat semua
-                    menu.tampilkanStnk(in, dataStnk, jumlah);
+                    app.tampilkanStnk(in, dataStnk, jumlah);
                     break;
                 case "4":
                     //catat tilang
+                    
                     break;
                 case "0":
                     System.out.println("Keluar...");
