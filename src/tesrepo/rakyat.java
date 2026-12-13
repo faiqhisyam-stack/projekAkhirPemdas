@@ -102,6 +102,8 @@ public class rakyat {
         //getter
         public stnk getStnk(){ return this.stnk;}
         public sim getSim(){ return this.sim;}
+        public String getNama(){ return this.nama;}
+        public int getNik(){ return this.nik;}
 
         public void printDenda(){
             for(int i=0;i<daftarDenda.length;i++){
