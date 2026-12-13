@@ -20,4 +20,5 @@ public class denda {
         String status=statusBayar? "Lunas":"Belum bayar";
         return tanggalDenda+"|"+jenisDenda+"|"+nominalDenda+"|"+status;
     }
+    public double getNominalDenda(){ return this.nominalDenda;}
 }

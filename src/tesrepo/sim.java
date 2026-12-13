@@ -2,16 +2,17 @@ package tesrepo;
 import java.time.LocalDate;
 
 public class sim {
-    private String nama,nik,jenisSim; 
+    private String nama,jenisSim;
+    private int nik;
     LocalDate masaBerlaku;
     
     sim(){
         nama=null;
-        nik=null;
+        nik=0;
         jenisSim=null;
         masaBerlaku=null;
     }
-    sim(String a,String b,String c,LocalDate d){
+    sim(String a,int b,String c,LocalDate d){
         nama=a;
         nik=b;
         jenisSim=c;
@@ -24,7 +25,7 @@ public class sim {
     public String getJenisSim(){
         return jenisSim;
     }
-    public void tampilkanSim(){
+    public void getSim(){
         System.out.println("Surat Izin Mengemudi");
         System.out.println("--------------------");
         System.out.println("Nama: "+nama);
@@ -32,4 +33,6 @@ public class sim {
         System.out.println("Jenis: "+jenisSim);
         System.out.println("Berlaku sampai: "+masaBerlaku);
     }
+
+    LocalDate getMasaBerlaku() {return this.masaBerlaku;}
 }
