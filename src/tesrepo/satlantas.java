@@ -55,7 +55,7 @@ public class satlantas {
         }
         if(ketemu==true){
             //print stnk
-            pengendara.getStnk().getStnk();
+            pengendara.getStnk().cetakStnk();
             //cek stnk: masa berlaku
             if(!cekMasaBerlakuStnk(pengendara.getStnk())){
                 System.out.println(" --Peringatan!--");
@@ -82,7 +82,6 @@ public class satlantas {
                     System.out.println(" --Peringatan!--");
                     System.out.println("|  SIM Mati    |");
                     System.out.println(" ---------------");
-                    in.next();
                     keputusanTilang(in,pengendara);
                 }
                 //cek ketidak sesuaian sim
@@ -93,14 +92,14 @@ public class satlantas {
                 }else{
                     System.out.println("SIM selesai dicek!!");
                 }
-            }else{
+            } else {
                 System.out.println("Pengendara tidak memiliki sim!");
-                keputusanTilang(in,pengendara);
-                System.out.println("===============================");
-                System.out.println("    Proses tilang selesai!"    );
-                System.out.println("===============================");
-                }
-        }else{
+                keputusanTilang(in, pengendara);
+            }
+            System.out.println("===============================");
+            System.out.println("    Proses tilang selesai!");
+            System.out.println("===============================");
+        } else {
             System.out.println("Nopol tidak terdaftar di Satlantas POLRI");
         }
     }
@@ -119,8 +118,9 @@ public class satlantas {
         int indeks=0; //untuk menandai indeks mana dari array yang akan dipakai selanjutnya
         stnk cek=null;
         for (int i = 0; i < malang.length; i++) {
-            if (malang[i].getStnk().getNopol().equalsIgnoreCase(cekNopol)&&
-                    malang[i].getStnk().getJenis().equalsIgnoreCase(cekJenis)) {
+            if (malang[i] != null && malang[i].getStnk() != null
+                    && malang[i].getStnk().getNopol().equalsIgnoreCase(cekNopol)
+                    && malang[i].getStnk().getJenis().equalsIgnoreCase(cekJenis)) {
                 valid = true;
                 indeks=i; 
                 cek = malang[i].getStnk();
@@ -131,16 +131,16 @@ public class satlantas {
         if (valid) {
             System.out.println("Data valid, kendaraan terdaftar!");
             System.out.println("Menampilkan STNK..");
+            cek.cetakStnk();
+            //pengecekan masa aktif stnk
+            boolean cekBerlaku = cekMasaBerlakuStnk(cek);
+            if (cekBerlaku) {
+                System.out.println("STNK masih berlaku! ");
+            } else {
+                System.out.println("STNK tidak berlaku");
+            }
         } else {
             System.out.println("Data tidak sesuai atau tidak ada! lakukan penerbitan STNK atau coba lagi!");
-        }
-        cek.getStnk();
-        //pengecekan masa aktif stnk
-        boolean cekBerlaku=cekMasaBerlakuStnk(cek);
-        if (cekBerlaku){
-            System.out.println("STNK masih berlaku! ");
-        }else{
-            System.out.println("STNK tidak berlaku");
         }
         System.out.print("Tekan Enter untuk lanjut...");
         in.nextLine();
@@ -176,6 +176,7 @@ public class satlantas {
     public void perpanjanganStnk(Scanner in) {
         System.out.print("Pilih nomor data yang ingin diperpanjang: ");
         int teksUbah = in.nextInt();
+        in.nextLine();
         int pilihanUbah = teksUbah;
         //pencocokan data dengan input
         //cek keberadaan data
@@ -190,6 +191,7 @@ public class satlantas {
             System.out.println("Cetak plat baru: Rp 60.000");
             System.out.println("Sudah dibayar? (y/n)");
             String pilihan=in.next();
+            in.nextLine();
             boolean sudahBayar=false,pilihanValid=false;
             do{
            switch(pilihan){
@@ -202,7 +204,8 @@ public class satlantas {
                    
                     boolean sudahAda = false;
                     for (int i = 0; i < malang.length; i++) {
-                        if (malang[i].getStnk().getNopol().equalsIgnoreCase(nopolBaru)) {
+                        if (malang[i] != null && malang[i].getStnk() != null
+                                && malang[i].getStnk().getNopol().equalsIgnoreCase(nopolBaru)) {
                             sudahAda = true;
                         }
                     }
@@ -237,6 +240,7 @@ public class satlantas {
         String nama = in.nextLine();
         System.out.println("Masukkan NIK pemilik kendaraan:");
         int nik = in.nextInt();
+        in.nextLine();
         
         boolean ketemu=false;
         rakyat pemilik=null;
@@ -265,12 +269,14 @@ public class satlantas {
             int bulan = in.nextInt();
             System.out.print("TANGGAL ");
             int tgl = in.nextInt();
-            LocalDate set=LocalDate.of(tgl, bulan, tahun);
+            in.nextLine();
+            LocalDate set=LocalDate.of(tahun, bulan, tgl);
             
             //pengecekan nopoll sudah ada
             boolean sudahAda = false;
             for(int i=0;i<malang.length;i++) {
-                if (malang[i].getStnk().getNopol().equalsIgnoreCase(nopolBaru)) {
+                if (malang[i] != null && malang[i].getStnk() != null
+                        && malang[i].getStnk().getNopol().equalsIgnoreCase(nopolBaru)) {
                     sudahAda = true;
                 }
             }
