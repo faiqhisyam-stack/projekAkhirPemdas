@@ -42,7 +42,7 @@ public class stnk {
     public LocalDate getMasaBerlaku(){    return this.masaberlaku;}
     
     //Get Stnk full di satlantas
-    public void getStnk(){
+    public void cetakStnk(){
         //identitas pemilik
         System.out.println("Nama pemilik: "+this.nama);
         System.out.println("NIK pemilik: "+this.nik);
@@ -60,7 +60,7 @@ public class stnk {
         this.jenisKendaraan = jenisKendaraan;
     }
     public void setMasaBerlaku(){
-        this.masaberlaku.plusYears(5);
+        this.masaberlaku = this.masaberlaku.plusYears(5);
     }
 
     public boolean cocok(String cekNopol, String cekJenis) {
