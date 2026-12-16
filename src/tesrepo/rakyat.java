@@ -63,7 +63,7 @@ public class rakyat {
             System.out.printf("%5s Rp%.2f" ,"Jumlah yang harus di bayar: Rp.",totalTagihan);
 
             //bayar denda
-                System.out.println("Opsi bayar:");
+                System.out.println("\nOpsi bayar:");
                 System.out.println("1. bayar nyicil");
                 System.out.println("2. bayar semua");
                 
