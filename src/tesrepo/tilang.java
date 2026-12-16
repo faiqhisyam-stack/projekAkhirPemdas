@@ -19,15 +19,18 @@ public class tilang {
         do {//lapis 0
             pilihanUser = app.tampilkanMainMenu(in);
             switch (pilihanUser){
+                case "0":
+                    break;
                 case "1"://mulai tilang
                     app.mulaiTilang(in);
                     break;
                 case "2"://login petugas satpas
                     boolean statusLogin= app.loginSatpas(in);
                     if (statusLogin){
+                        String pilihanUser2 = "";
                         do{//lapis 1
-                        pilihanUser = app.tampilkanMenu(in);
-                        switch (pilihanUser) {
+                        pilihanUser2 = app.tampilkanMenu(in);
+                        switch (pilihanUser2) {
                             case "1":
                                 // cek stnk
                                 app.cekStnk(in);
@@ -38,15 +41,14 @@ public class tilang {
                                 break;
                             case "3":
                                 // lihat semua
-                                app.tampilkanStnk(in);
+                                app.tampilkanStnk(in, pilihanUser2);
                                 break;
                             case "0":
-                                System.out.println("Keluar...");
                                 break;
                             default:
                                 System.out.println("Pilihan tidak valid.");
                         }
-                        }while(!pilihanUser.equals("0"));
+                        }while(!pilihanUser2.equals("0"));
                     }
                     break;
                 default:
