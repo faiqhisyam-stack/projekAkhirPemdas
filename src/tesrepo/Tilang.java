@@ -41,7 +41,10 @@ public class Tilang {
                                 break;
                             case "3":
                                 // lihat semua
-                                app.tampilkanStnk(in, pilihanUser2);
+                                app.tampilkanDaftarWarga(in, pilihanUser2);
+                                break;
+                            case "4":
+                                app.cekRiwayatDenda(in);
                                 break;
                             case "0":
                                 break;
