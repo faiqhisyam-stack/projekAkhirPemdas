@@ -346,9 +346,7 @@ public class Satlantas {
                 }
                 System.out.println("Menambahkan denda pelanggaran...");
                 System.out.print("Beri catatan pelanggaran: ");
-                in.nextLine();
                 String pelanggaran=in.nextLine();
-
                 System.out.print("Tambahkan nominal denda pelanggaran: ");
                 double denda=in.nextDouble();
                 in.nextLine();
