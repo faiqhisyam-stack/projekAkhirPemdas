@@ -26,7 +26,8 @@ public class Satlantas {
         System.out.println("========================================");
         System.out.println("1. Cek STNK");
         System.out.println("2. Edit STNK");
-        System.out.println("3. Lihat Semua");
+        System.out.println("3. Lihat Daftar Warga");
+        System.out.println("4. Cek Riwayat Denda");
         System.out.println("0. Kembali");
         System.out.print("Pilih: ");
         String pilihMenu = in.nextLine();
@@ -177,7 +178,7 @@ public class Satlantas {
 
             switch (pilihEdit) {
                 case "1":
-                    tampilkanStnk(in, pilihEdit);
+                    tampilkanStnk();
                     perpanjanganStnk(in);
                     break;
                 case "2":
@@ -310,14 +311,17 @@ public class Satlantas {
             }
         }
     }
-    public void tampilkanStnk(Scanner in, String pilihanMenu) {
+    public void tampilkanDaftarWarga(Scanner in, String pilihanMenu) {
         System.out.println("========================================");
-        System.out.println("         D A F T A R   S T N K");
+        System.out.println("        D A F T A R   W A R G A");
         System.out.println("========================================");
         for(int i=0;i<malang.length;i++){
             if(malang[i]!=null){//defend kalau rakyat masih null
-                if(malang[i].getStnk()!=null)//defend kalau rakyat tidak punya stnk(gtw gunanya kapan)
-                System.out.println((i+1)+". Nopol :"+malang[i].getStnk().getNopol());
+                //if(malang[i].getStnk()!=null)//defend kalau rakyat tidak punya stnk(gtw gunanya kapan)
+                    System.out.println((i + 1) + ". " + malang[i].getNama()
+                            + " | NIK: " + malang[i].getNik()
+                            + " | TNKB: " + (malang[i].getStnk() != null ? malang[i].getStnk().getNopol() : "-")
+                            + " | SIM: " + (malang[i].getSim() != null ? "ada" : "-"));
             }
         }
         if (pilihanMenu.equals("3")) {
@@ -326,7 +330,33 @@ public class Satlantas {
         }
     }
     
+    public void tampilkanStnk() {
+        System.out.println("========================================");
+        System.out.println("         D A F T A R   S T N K");
+        System.out.println("========================================");
+        for (int i = 0; i < malang.length; i++) {
+            if (malang[i] != null && malang[i].getStnk() != null) {
+                System.out.println((i + 1) + ". Nopol :" + malang[i].getStnk().getNopol());
+            }
+        }
+    }
     
+    public void cekRiwayatDenda(Scanner in) {
+        System.out.println("========================================");
+        System.out.println("       R I W A Y A T   D E N D A");
+        System.out.println("========================================");
+        for (int i = 0; i < malang.length; i++) {
+            if (malang[i] != null) {
+                System.out.println((i + 1) + ". " + malang[i].getNama());
+            }
+        }
+        System.out.print("Pilih nomor riwayat denda yang ingin dilihat: ");
+        int pilihNama = in.nextInt();
+        in.nextLine();
+        malang[pilihNama - 1].printDenda();
+        System.out.print("Tekan Enter untuk lanjut...");
+        in.nextLine();
+    }
     
     //background components
     public void keputusanTilang(Scanner in, Rakyat a){
